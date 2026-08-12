@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), sans-serif;
+  
+  --color-brand-beige: #F9F9F7;
+  --color-brand-taupe: #87735A;
+  --color-brand-taupe-dark: #6E5C47;
+  --color-brand-charcoal: #1C1C1A;
+
+  --animate-subtle-zoom: subtle-zoom 25s ease-in-out infinite alternate;
+
+  @keyframes subtle-zoom {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.08);
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-inter), sans-serif;
+    background-color: #F9F9F7;
+    color: #1C1C1A;
+  }
+}
+
+
