@@ -321,7 +321,7 @@ export default function HarmonyPage() {
               id="header-cta"
               className={`hidden md:inline-flex items-center justify-center text-[10px] font-bold uppercase tracking-widest border transition-all duration-300 px-6 py-2.5 rounded-none ${
                 scrolled 
-                  ? 'border-[#87735A] text-[#87735A] hover:bg-[#87735A] hover:text-white' 
+                  ? 'border-[#927A50] text-[#927A50] hover:bg-[#927A50] hover:text-white' 
                   : 'border-white/50 text-white hover:bg-white hover:text-[#1C1C1A]'
               }`}
             >
@@ -480,8 +480,8 @@ export default function HarmonyPage() {
             </span>
             <h2 
               id="experience-title"
-              className="font-serif text-3xl md:text-5xl font-light text-[#1C1C1A] mb-8"
-              style={{ fontFamily: "Fraunces, serif" }}
+              className="font-serif text-[41px] font-light text-[#1C1C1A] mb-8"
+              style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}
             >
               {content.experience.title}
             </h2>
@@ -494,7 +494,7 @@ export default function HarmonyPage() {
             <a 
               href="#featured-developments"
               id="experience-btn"
-              className="inline-flex items-center gap-2 bg-[#87735A] hover:bg-[#6E5C47] text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 shadow-md hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#927A50] hover:bg-[#7D6740] text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 shadow-md hover:-translate-y-0.5"
             >
               <span>{content.experience.button}</span>
               <ArrowRight size={14} />
@@ -515,7 +515,7 @@ export default function HarmonyPage() {
             <span className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
               DEVELOPMENTS
             </span>
-            <h2 className="font-serif text-3xl md:text-5xl font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+            <h2 className="font-serif text-[41px] font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
               Featured Projects & Developments
             </h2>
           </div>
@@ -544,7 +544,7 @@ export default function HarmonyPage() {
                 </div>
 
                 <div className="lg:col-span-5 flex flex-col justify-center items-start p-8 md:p-14 lg:p-16">
-                  <span className="text-[10px] tracking-[0.25em] text-[#87735A] uppercase font-bold block mb-3">
+                  <span className="text-[10px] tracking-[0.25em] text-[#927A50] uppercase font-bold block mb-3">
                     {item.status}
                   </span>
                   <h3 
@@ -560,7 +560,7 @@ export default function HarmonyPage() {
                     href={item.url || "#contact"}
                     target={item.url?.startsWith("http") ? "_blank" : undefined}
                     rel={item.url?.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-2 border border-[#87735A] text-[#87735A] hover:bg-[#87735A] hover:text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 cursor-pointer shadow-sm"
+                    className="inline-flex items-center gap-2 border border-[#927A50] text-[#927A50] hover:bg-[#927A50] hover:text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 cursor-pointer shadow-sm"
                   >
                     <span>{item.button}</span>
                     <ArrowRight size={14} />
@@ -583,7 +583,7 @@ export default function HarmonyPage() {
             <span id="signature-label" className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
               {content.signatureResidences.label}
             </span>
-            <h2 id="signature-title" className="font-serif text-3xl md:text-5xl font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+            <h2 id="signature-title" className="font-serif text-[41px] font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
               {content.signatureResidences.title}
             </h2>
           </div>
@@ -604,7 +604,7 @@ export default function HarmonyPage() {
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute top-4 left-4 z-10">
-                    <span className="bg-[#87735A] text-white text-[9px] tracking-widest font-bold uppercase py-1 px-3">
+                    <span className="bg-[#927A50] text-white text-[9px] tracking-widest font-bold uppercase py-1 px-3">
                       {proj.location}
                     </span>
                   </div>
@@ -612,7 +612,7 @@ export default function HarmonyPage() {
 
                 <div className="p-8 flex flex-col justify-between flex-grow">
                   <div>
-                    <span className="text-[10px] tracking-widest text-[#87735A] uppercase block mb-1">
+                    <span className="text-[10px] tracking-widest text-[#927A50] uppercase block mb-1">
                       {proj.location}
                     </span>
                     <h3 className="font-serif text-xl font-light text-[#1C1C1A] mb-3" style={{ fontFamily: "Fraunces, serif" }}>
@@ -624,7 +624,7 @@ export default function HarmonyPage() {
                   </div>
                   <a 
                     href="#contact" 
-                    className="text-xs font-bold uppercase tracking-widest text-[#87735A] hover:text-[#6E5C47] inline-flex items-center gap-1 transition-colors"
+                    className="text-xs font-bold uppercase tracking-widest text-[#927A50] hover:text-[#7D6740] inline-flex items-center gap-1 transition-colors"
                   >
                     <span>Inquire</span>
                     <ArrowRight size={12} />
@@ -644,10 +644,10 @@ export default function HarmonyPage() {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="mb-16">
-            <span id="closer-label" className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
+            <span id="closer-label" className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
               {content.aCloserLook.label}
             </span>
-            <h2 id="closer-title" className="font-serif text-3xl md:text-5xl font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+            <h2 id="closer-title" className="font-serif text-[41px] font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
               {content.aCloserLook.title}
             </h2>
           </div>
@@ -686,12 +686,12 @@ export default function HarmonyPage() {
       {/* Careers Anchor Section */}
       <section id="careers" className="py-16 bg-[#F9F9F7] border-b border-[#1C1C1A]/5">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
-          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-2">CAREERS</span>
-          <h3 className="font-serif text-2xl font-light text-[#1C1C1A] mb-4" style={{ fontFamily: "Fraunces, serif" }}>Join the Harmony Homes Team</h3>
+          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-2">CAREERS</span>
+          <h3 className="font-serif text-[41px] font-light text-[#1C1C1A] mb-4" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>Join the Harmony Homes Team</h3>
           <p className="text-sm text-[#1C1C1A]/70 max-w-xl mx-auto font-light mb-6">
             We are always seeking exceptional architects, project leaders, and craft specialists dedicated to uncompromising luxury residential construction.
           </p>
-          <a href="#contact" className="text-xs font-bold uppercase tracking-widest text-[#87735A] hover:underline">
+          <a href="#contact" className="text-xs font-bold uppercase tracking-widest text-[#927A50] hover:underline">
             View Open Opportunities →
           </a>
         </div>
@@ -704,10 +704,10 @@ export default function HarmonyPage() {
         className="py-24 bg-[#F2F1EC] border-b border-[#1C1C1A]/5 relative overflow-hidden"
       >
         <div className="max-w-4xl mx-auto px-6 md:px-12 text-center relative z-10">
-          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
+          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
             Client Reflections
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-light text-[#1C1C1A] mb-12" style={{ fontFamily: "Fraunces, serif" }}>
+          <h2 className="font-serif text-[41px] font-light text-[#1C1C1A] mb-12" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
             The Harmony Reputation
           </h2>
 
@@ -731,7 +731,7 @@ export default function HarmonyPage() {
                   <p className="font-sans text-xs md:text-sm font-semibold text-[#1C1C1A]">
                     {testimonials[currentTestimonial].author}
                   </p>
-                  <p className="font-sans text-[10px] md:text-xs text-[#87735A] tracking-wider uppercase font-light">
+                  <p className="font-sans text-[10px] md:text-xs text-[#927A50] tracking-wider uppercase font-light">
                     {testimonials[currentTestimonial].designation} &bull; {testimonials[currentTestimonial].project}
                   </p>
                 </div>
@@ -743,7 +743,7 @@ export default function HarmonyPage() {
           <div className="flex items-center justify-center gap-8 mt-12">
             <button
               onClick={() => setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
-              className="p-3 rounded-full border border-[#87735A]/20 hover:border-[#87735A]/60 text-[#87735A] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
+              className="p-3 rounded-full border border-[#927A50]/20 hover:border-[#927A50]/60 text-[#927A50] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
               aria-label="Previous Testimonial"
             >
               <ChevronLeft size={16} />
@@ -756,7 +756,7 @@ export default function HarmonyPage() {
                   key={index}
                   onClick={() => setCurrentTestimonial(index)}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    currentTestimonial === index ? 'w-6 bg-[#87735A]' : 'w-1.5 bg-[#87735A]/30 hover:bg-[#87735A]/50'
+                    currentTestimonial === index ? 'w-6 bg-[#927A50]' : 'w-1.5 bg-[#927A50]/30 hover:bg-[#927A50]/50'
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
@@ -765,7 +765,7 @@ export default function HarmonyPage() {
 
             <button
               onClick={() => setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)}
-              className="p-3 rounded-full border border-[#87735A]/20 hover:border-[#87735A]/60 text-[#87735A] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
+              className="p-3 rounded-full border border-[#927A50]/20 hover:border-[#927A50]/60 text-[#927A50] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
               aria-label="Next Testimonial"
             >
               <ChevronRight size={16} />
@@ -793,10 +793,10 @@ export default function HarmonyPage() {
           <div className="bg-white/[0.03] p-8 md:p-14 border border-white/10 mb-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-8">
-                <h2 id="footer-cta-title" className="font-serif text-3xl sm:text-4xl font-light text-white mb-4" style={{ fontFamily: "Fraunces, serif" }}>
+                <h2 id="footer-cta-title" className="font-serif text-[41px] font-light text-white mb-4" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
                   {content.footer.cta.title}
                 </h2>
-                <p id="footer-cta-desc" className="font-sans text-sm md:text-base text-white/70 font-light leading-relaxed">
+                <p id="footer-cta-desc" className="font-sans text-sm md:text-base text-white font-light leading-relaxed">
                   {content.footer.cta.description}
                 </p>
               </div>
@@ -805,7 +805,7 @@ export default function HarmonyPage() {
                 <a 
                   href="#contact-form" 
                   id="footer-cta-btn"
-                  className="bg-[#87735A] hover:bg-[#6E5C47] text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 inline-flex items-center gap-2"
+                  className="bg-[#927A50] hover:bg-[#7D6740] text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 inline-flex items-center gap-2"
                 >
                   <span>{content.footer.cta.button}</span>
                   <ArrowRight size={14} />
@@ -820,17 +820,17 @@ export default function HarmonyPage() {
             {/* Contact Information */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <span className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
+                <span className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
                   DIRECTORY
                 </span>
-                <h3 id="info-title" className="font-serif text-2xl font-light text-white mb-6" style={{ fontFamily: "Fraunces, serif" }}>
+                <h3 id="info-title" className="font-serif text-[41px] font-light text-white mb-6" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
                   {content.footer.contactInfo.title}
                 </h3>
               </div>
 
-              <div className="space-y-6 text-xs text-white/70">
+              <div className="space-y-6 text-xs text-white">
                 <div className="flex items-start gap-4">
-                  <MapPin size={18} className="text-[#87735A] shrink-0 mt-0.5" />
+                  <MapPin size={18} className="text-[#927A50] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold uppercase tracking-wider text-white mb-1">Address</p>
                     {content.footer.contactInfo.address.map((line, idx) => (
@@ -840,7 +840,7 @@ export default function HarmonyPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Mail size={18} className="text-[#87735A] shrink-0 mt-0.5" />
+                  <Mail size={18} className="text-[#927A50] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold uppercase tracking-wider text-white mb-1">Email</p>
                     <p className="font-light">{content.footer.contactInfo.email}</p>
@@ -848,7 +848,7 @@ export default function HarmonyPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Phone size={18} className="text-[#87735A] shrink-0 mt-0.5" />
+                  <Phone size={18} className="text-[#927A50] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold uppercase tracking-wider text-white mb-1">Phone</p>
                     <p className="font-light">{content.footer.contactInfo.phone}</p>
@@ -865,14 +865,14 @@ export default function HarmonyPage() {
 
               {formSuccess ? (
                 <div className="py-10 text-center flex flex-col items-center justify-center gap-4">
-                  <div className="p-3 bg-[#87735A]/20 text-[#87735A] rounded-full">
+                  <div className="p-3 bg-[#927A50]/20 text-[#927A50] rounded-full">
                     <Check size={28} />
                   </div>
                   <p className="font-serif text-xl font-light text-white" style={{ fontFamily: "Fraunces, serif" }}>Thank you for reaching out.</p>
-                  <p className="text-xs text-white/60">We will respond to your inquiry shortly.</p>
+                  <p className="text-xs text-white">We will respond to your inquiry shortly.</p>
                   <button 
                     onClick={() => setFormSuccess(false)}
-                    className="text-[10px] uppercase font-bold tracking-widest text-[#87735A] underline mt-4"
+                    className="text-[10px] uppercase font-bold tracking-widest text-[#927A50] underline mt-4"
                   >
                     Send another inquiry
                   </button>
@@ -886,7 +886,7 @@ export default function HarmonyPage() {
                       placeholder="Your Name *"
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
-                      className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#87735A]"
+                      className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#927A50]"
                     />
                     <input 
                       type="email" 
@@ -894,7 +894,7 @@ export default function HarmonyPage() {
                       placeholder="Your Email *"
                       value={formEmail}
                       onChange={(e) => setFormEmail(e.target.value)}
-                      className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#87735A]"
+                      className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#927A50]"
                     />
                   </div>
                   <input 
@@ -902,19 +902,19 @@ export default function HarmonyPage() {
                     placeholder="Your Phone Number"
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
-                    className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#87735A] w-full"
+                    className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#927A50] w-full"
                   />
                   <textarea 
                     rows={4}
                     placeholder="Tell us about your project or inquiry..."
                     value={formMessage}
                     onChange={(e) => setFormMessage(e.target.value)}
-                    className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#87735A] w-full resize-none"
+                    className="bg-white/[0.04] border border-white/10 px-4 py-3 text-xs text-white focus:outline-none focus:border-[#927A50] w-full resize-none"
                   />
                   <button 
                     type="submit"
                     disabled={formSubmitting}
-                    className="w-full bg-[#87735A] hover:bg-[#6E5C47] text-white text-xs font-bold uppercase tracking-widest py-4 transition-colors flex items-center justify-center gap-2"
+                    className="w-full bg-[#927A50] hover:bg-[#7D6740] text-white text-xs font-bold uppercase tracking-widest py-4 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {formSubmitting ? "Sending..." : "Submit Inquiry"}
                   </button>
@@ -926,10 +926,10 @@ export default function HarmonyPage() {
 
           {/* Links Úteis */}
           <div className="border-t border-white/10 pt-10 pb-8">
-            <span className="text-[10px] tracking-[0.2em] uppercase text-white/40 block mb-4">USEFUL LINKS</span>
-            <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs font-light text-white/70">
+            <span className="text-[10px] tracking-[0.2em] uppercase text-white block mb-4">USEFUL LINKS</span>
+            <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs font-light text-white">
               {content.footer.usefulLinks.map((link, idx) => (
-                <a key={idx} href={link.href} className="hover:text-white transition-colors">
+                <a key={idx} href={link.href} className="hover:underline transition-colors">
                   {link.label}
                 </a>
               ))}
@@ -937,7 +937,7 @@ export default function HarmonyPage() {
           </div>
 
           {/* Avisos Legais & Direitos Autorais */}
-          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[10px] text-white/40 leading-relaxed font-light">
+          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[10px] text-white leading-relaxed font-light">
             <p className="max-w-xl">{content.footer.legal}</p>
             <p className="shrink-0">{content.footer.copyright}</p>
           </div>
@@ -1191,7 +1191,7 @@ export default function HarmonyPage() {
 
                       <button
                         type="submit"
-                        className="w-full bg-[#C5A059] hover:bg-[#B38F48] text-white text-xs font-bold uppercase tracking-widest py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full bg-[#927A50] hover:bg-[#7D6740] text-white text-xs font-bold uppercase tracking-widest py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Unlock size={16} />
                         <span>Unlock Access</span>
@@ -1295,7 +1295,7 @@ export default function HarmonyPage() {
 
                             <button
                               onClick={() => handleVipDownload(doc.title)}
-                              className="w-full py-2 bg-[#F9F6F0] hover:bg-[#C5A059] text-[#1C1C1A] hover:text-white border border-[#C5A059]/30 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                              className="w-full py-2 bg-[#F9F6F0] hover:bg-[#927A50] text-[#1C1C1A] hover:text-white border border-[#927A50]/30 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                             >
                               <Download size={12} />
                               <span>Download PDF</span>
@@ -1426,7 +1426,7 @@ export default function HarmonyPage() {
 
                             <button
                               type="submit"
-                              className="w-full bg-[#C5A059] hover:bg-[#B38F48] text-white text-xs font-bold uppercase tracking-widest py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                              className="w-full bg-[#927A50] hover:bg-[#7D6740] text-white text-xs font-bold uppercase tracking-widest py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 mt-2 cursor-pointer"
                             >
                               <span>Confirm VIP Booking</span>
                               <ArrowRight size={14} />
