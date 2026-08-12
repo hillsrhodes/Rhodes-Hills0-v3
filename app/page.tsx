@@ -448,10 +448,7 @@ export default function HarmonyPage() {
           </div>
 
           <div className="w-full flex items-center justify-between border-t border-white/10 pt-6">
-            <div className="flex items-center gap-2 text-white/40 text-[10px] tracking-[0.2em] uppercase">
-              <span className="w-8 h-[1px] bg-white/20" />
-              <span>Las Vegas, Nevada</span>
-            </div>
+            <div />
             
             <a 
               href="#harmony-experience" 
@@ -473,8 +470,8 @@ export default function HarmonyPage() {
         id="harmony-experience"
         className="py-24 md:py-32 bg-[#F9F9F7] relative border-b border-[#1C1C1A]/5"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-3xl">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-center justify-center text-center">
+          <div className="max-w-3xl flex flex-col items-center justify-center text-center">
             <span 
               id="experience-eyebrow"
               className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3"
@@ -523,47 +520,47 @@ export default function HarmonyPage() {
             </h2>
           </div>
 
-          <div className="space-y-20">
+          <div className="space-y-24">
             {content.featuredDevelopments.map((item) => (
               <div 
                 key={item.id}
                 id={`dev-item-${item.id}`}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-[#F9F9F7] border border-[#1C1C1A]/5 p-8 md:p-12 group"
+                className="grid grid-cols-1 lg:grid-cols-12 bg-[#F9F9F7] border border-[#1C1C1A]/5 overflow-hidden group min-h-[450px] lg:min-h-[550px] shadow-sm hover:shadow-md transition-all duration-300"
               >
-                <div className="lg:col-span-6 relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
+                <div className="lg:col-span-7 relative w-full min-h-[320px] lg:min-h-full overflow-hidden bg-gray-100">
                   <Image 
                     src={item.image} 
                     alt={item.title}
                     fill
                     unoptimized
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute top-4 left-4 z-10">
-                    <span className="bg-[#1C1C1A] text-white text-[9px] tracking-widest font-bold uppercase py-1 px-3">
+                  <div className="absolute top-6 left-6 z-10">
+                    <span className="bg-[#1C1C1A] text-white text-[10px] tracking-[0.2em] font-bold uppercase py-1.5 px-4 shadow-sm">
                       {item.status}
                     </span>
                   </div>
                 </div>
 
-                <div className="lg:col-span-6 flex flex-col items-start">
-                  <span className="text-[10px] tracking-widest text-[#87735A] uppercase font-bold block mb-2">
+                <div className="lg:col-span-5 flex flex-col justify-center items-start p-8 md:p-14 lg:p-16">
+                  <span className="text-[10px] tracking-[0.25em] text-[#87735A] uppercase font-bold block mb-3">
                     {item.status}
                   </span>
                   <h3 
-                    className="font-serif text-2xl md:text-4xl font-light text-[#1C1C1A] mb-4"
+                    className="font-serif text-3xl md:text-4xl font-light text-[#1C1C1A] mb-5 leading-tight"
                     style={{ fontFamily: "Fraunces, serif" }}
                   >
                     {item.title}
                   </h3>
-                  <p className="font-sans text-sm md:text-base text-[#1C1C1A]/70 leading-relaxed font-light mb-8">
+                  <p className="font-sans text-base md:text-lg text-[#1C1C1A]/70 leading-relaxed font-light mb-8">
                     {item.description}
                   </p>
                   <a 
                     href={item.url || "#contact"}
                     target={item.url?.startsWith("http") ? "_blank" : undefined}
                     rel={item.url?.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-2 border border-[#87735A] text-[#87735A] hover:bg-[#87735A] hover:text-white text-xs font-bold uppercase tracking-widest px-6 py-3 transition-colors"
+                    className="inline-flex items-center gap-2 border border-[#87735A] text-[#87735A] hover:bg-[#87735A] hover:text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 cursor-pointer shadow-sm"
                   >
                     <span>{item.button}</span>
                     <ArrowRight size={14} />
@@ -621,7 +618,7 @@ export default function HarmonyPage() {
                     <h3 className="font-serif text-xl font-light text-[#1C1C1A] mb-3" style={{ fontFamily: "Fraunces, serif" }}>
                       {proj.title}
                     </h3>
-                    <p className="text-sm text-[#1C1C1A]/70 leading-relaxed font-light mb-6">
+                    <p className="text-base text-[#1C1C1A]/70 leading-relaxed font-light mb-6">
                       {proj.description}
                     </p>
                   </div>
@@ -655,28 +652,28 @@ export default function HarmonyPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
             {content.aCloserLook.projects.map((item, idx) => (
               <div 
                 key={item.id}
                 id={`closer-item-${item.id}`}
                 onClick={() => setLightboxIndex(idx)}
-                className="relative aspect-[4/3] group cursor-pointer bg-gray-100 overflow-hidden border border-[#1C1C1A]/5"
+                className="relative aspect-[3/2] group cursor-pointer bg-gray-100 overflow-hidden border border-[#1C1C1A]/5 shadow-sm hover:shadow-md transition-all duration-300"
               >
                 <Image 
                   src={item.image} 
                   alt={item.title}
                   fill
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                  <span className="text-[9px] tracking-widest uppercase text-white/70 block mb-1">
+                <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-white">
+                  <span className="text-[10px] tracking-[0.25em] uppercase text-white/80 block mb-2">
                     {item.category}
                   </span>
-                  <h3 className="font-serif text-base font-light flex items-center justify-between" style={{ fontFamily: "Fraunces, serif" }}>
+                  <h3 className="font-serif text-xl md:text-2xl font-light flex items-center justify-between" style={{ fontFamily: "Fraunces, serif" }}>
                     {item.title}
-                    <Maximize2 size={14} />
+                    <Maximize2 size={18} className="text-white/85" />
                   </h3>
                 </div>
               </div>
@@ -1098,18 +1095,16 @@ export default function HarmonyPage() {
 
         <button
           onClick={() => setVipQuickMenuOpen(!vipQuickMenuOpen)}
-          className="relative group flex items-center gap-3 px-5 py-3.5 rounded-full bg-[#1C1C1A] text-white shadow-[0_4px_30px_rgba(197,160,89,0.5)] hover:shadow-[0_6px_35px_rgba(197,160,89,0.7)] border-2 border-[#C5A059] transition-all duration-300 hover:scale-[1.05] active:scale-95 cursor-pointer"
-          aria-label="Open VIP Concierge"
+          className="relative group flex items-center gap-3 px-5 py-3.5 rounded-full bg-[#927A50] hover:bg-[#7D6740] text-white shadow-[0_4px_25px_rgba(146,122,80,0.4)] hover:shadow-[0_6px_30px_rgba(146,122,80,0.6)] border-2 border-[#A88C5C] transition-all duration-300 hover:scale-[1.05] active:scale-95 cursor-pointer"
+          aria-label="Open Concierge Agent"
         >
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
 
-          <Crown size={16} className="text-[#C5A059] group-hover:rotate-12 transition-transform" />
-
           <span className="text-xs font-semibold uppercase tracking-wider text-white">
-            VIP Concierge
+            Concierge Agent
           </span>
         </button>
       </div>
