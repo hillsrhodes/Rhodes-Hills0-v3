@@ -507,89 +507,6 @@ export default function HarmonyPage() {
       </section>
 
 
-      {/* Testimonials Section */}
-      <section 
-        id="testimonials-slider"
-        className="py-24 bg-[#F2F1EC] border-b border-[#1C1C1A]/5 relative overflow-hidden"
-      >
-        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center relative z-10">
-          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
-            Client Reflections
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-light text-[#1C1C1A] mb-12" style={{ fontFamily: "Fraunces, serif" }}>
-            The Harmony Reputation
-          </h2>
-
-          <div className="relative min-h-[220px] flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentTestimonial}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="w-full"
-              >
-                <p 
-                  className="font-serif text-lg md:text-2xl font-light text-[#1C1C1A]/80 italic leading-relaxed max-w-3xl mx-auto mb-8"
-                  style={{ fontFamily: "Fraunces, serif" }}
-                >
-                  &ldquo;{testimonials[currentTestimonial].quote}&rdquo;
-                </p>
-                <div className="space-y-1">
-                  <p className="font-sans text-xs md:text-sm font-semibold text-[#1C1C1A]">
-                    {testimonials[currentTestimonial].author}
-                  </p>
-                  <p className="font-sans text-[10px] md:text-xs text-[#87735A] tracking-wider uppercase font-light">
-                    {testimonials[currentTestimonial].designation} &bull; {testimonials[currentTestimonial].project}
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center justify-center gap-8 mt-12">
-            <button
-              onClick={() => setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
-              className="p-3 rounded-full border border-[#87735A]/20 hover:border-[#87735A]/60 text-[#87735A] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
-              aria-label="Previous Testimonial"
-            >
-              <ChevronLeft size={16} />
-            </button>
-
-            {/* Dots */}
-            <div className="flex items-center gap-2">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentTestimonial(index)}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    currentTestimonial === index ? 'w-6 bg-[#87735A]' : 'w-1.5 bg-[#87735A]/30 hover:bg-[#87735A]/50'
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={() => setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)}
-              className="p-3 rounded-full border border-[#87735A]/20 hover:border-[#87735A]/60 text-[#87735A] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
-              aria-label="Next Testimonial"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
-
-        {/* Subtle architectural design lines background to enrich the look in an elegant modernist way */}
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[0.03] select-none z-0">
-          <div className="absolute top-0 left-1/4 w-[1px] h-full bg-black" />
-          <div className="absolute top-0 left-3/4 w-[1px] h-full bg-black" />
-          <div className="absolute top-1/3 left-0 w-full h-[1px] bg-black" />
-        </div>
-      </section>
-
 
       {/* 4. Projetos em Destaque & Desenvolvimentos */}
       <section 
@@ -780,6 +697,90 @@ export default function HarmonyPage() {
           <a href="#contact" className="text-xs font-bold uppercase tracking-widest text-[#87735A] hover:underline">
             View Open Opportunities →
           </a>
+        </div>
+      </section>
+
+
+      {/* Testimonials Section (Penultimate Section) */}
+      <section 
+        id="testimonials-slider"
+        className="py-24 bg-[#F2F1EC] border-b border-[#1C1C1A]/5 relative overflow-hidden"
+      >
+        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center relative z-10">
+          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
+            Client Reflections
+          </span>
+          <h2 className="font-serif text-3xl md:text-4xl font-light text-[#1C1C1A] mb-12" style={{ fontFamily: "Fraunces, serif" }}>
+            The Harmony Reputation
+          </h2>
+
+          <div className="relative min-h-[220px] flex items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentTestimonial}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="w-full"
+              >
+                <p 
+                  className="font-serif text-lg md:text-2xl font-light text-[#1C1C1A]/80 italic leading-relaxed max-w-3xl mx-auto mb-8"
+                  style={{ fontFamily: "Fraunces, serif" }}
+                >
+                  &ldquo;{testimonials[currentTestimonial].quote}&rdquo;
+                </p>
+                <div className="space-y-1">
+                  <p className="font-sans text-xs md:text-sm font-semibold text-[#1C1C1A]">
+                    {testimonials[currentTestimonial].author}
+                  </p>
+                  <p className="font-sans text-[10px] md:text-xs text-[#87735A] tracking-wider uppercase font-light">
+                    {testimonials[currentTestimonial].designation} &bull; {testimonials[currentTestimonial].project}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center justify-center gap-8 mt-12">
+            <button
+              onClick={() => setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
+              className="p-3 rounded-full border border-[#87735A]/20 hover:border-[#87735A]/60 text-[#87735A] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
+              aria-label="Previous Testimonial"
+            >
+              <ChevronLeft size={16} />
+            </button>
+
+            {/* Dots */}
+            <div className="flex items-center gap-2">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentTestimonial(index)}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    currentTestimonial === index ? 'w-6 bg-[#87735A]' : 'w-1.5 bg-[#87735A]/30 hover:bg-[#87735A]/50'
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={() => setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)}
+              className="p-3 rounded-full border border-[#87735A]/20 hover:border-[#87735A]/60 text-[#87735A] hover:text-[#1C1C1A] transition-all bg-white/40 hover:bg-white cursor-pointer"
+              aria-label="Next Testimonial"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Subtle architectural design lines background to enrich the look in an elegant modernist way */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[0.03] select-none z-0">
+          <div className="absolute top-0 left-1/4 w-[1px] h-full bg-black" />
+          <div className="absolute top-0 left-3/4 w-[1px] h-full bg-black" />
+          <div className="absolute top-1/3 left-0 w-full h-[1px] bg-black" />
         </div>
       </section>
 
