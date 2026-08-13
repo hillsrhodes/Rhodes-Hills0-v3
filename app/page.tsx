@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { 
   Menu, 
   X, 
@@ -78,15 +78,15 @@ const content = {
         id: "signature-1",
         title: "Signature Residence I",
         location: "Henderson",
-        description: "A single-level desert-modern estate organized around a central courtyard and pool.",
-        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+        description: "A single-level desert-modern estate organized around a central courtyard, private pool, and outdoor loggia.",
+        image: "https://staging.harmonyhomes.com/wp-content/uploads/2026/08/5212-Spanish-Heights-Dr-101.jpg"
       },
       {
         id: "signature-2",
         title: "Signature Residence II",
         location: "North Las Vegas",
-        description: "A single-level desert-modern estate organized around a central courtyard and pool.",
-        image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+        description: "An elevated multi-tiered modern sanctuary featuring floor-to-ceiling architectural glass and sweeping mountain views.",
+        image: "https://staging.harmonyhomes.com/wp-content/uploads/2026/08/5212-Spanish-Heights-Dr-127.jpg"
       }
     ]
   },
@@ -96,27 +96,27 @@ const content = {
     projects: [
       {
         id: "closer-1",
-        title: "Project 1 (Test)",
-        category: "Exterior",
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+        title: "Spanish Heights Estate",
+        category: "Exterior Architecture",
+        image: "https://staging.harmonyhomes.com/wp-content/uploads/2026/08/5212-Spanish-Heights-Dr-143.jpg"
       },
       {
         id: "closer-2",
-        title: "Project 2 (Test)",
-        category: "Interior",
-        image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80"
+        title: "Ascaya Glass Pavilion",
+        category: "Minimalist Interior",
+        image: "https://staging.harmonyhomes.com/wp-content/uploads/2026/08/5212-Spanish-Heights-Dr-141.jpg"
       },
       {
         id: "closer-3",
-        title: "Project 3 (Test - Great Room)",
-        category: "Great Room",
-        image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80"
+        title: "Macdonald Highlands Villa",
+        category: "Great Room & Hearth",
+        image: "https://staging.harmonyhomes.com/wp-content/uploads/2026/08/5212-Spanish-Heights-Dr-138.jpg"
       },
       {
         id: "closer-4",
-        title: "Project 4 (Test)",
-        category: "Architecture",
-        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80"
+        title: "Red Rock Horizon Estate",
+        category: "Desert Landscape & Pool",
+        image: "https://staging.harmonyhomes.com/wp-content/uploads/2026/08/5212-Spanish-Heights-Dr-133.jpg"
       }
     ]
   },
@@ -149,6 +149,24 @@ export default function HarmonyPage() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [closerSlideIndex, setCloserSlideIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const nextCloserSlide = () => {
+    setCloserSlideIndex((prev) => (prev + 1) % content.aCloserLook.projects.length);
+  };
+
+  const prevCloserSlide = () => {
+    setCloserSlideIndex((prev) => (prev - 1 + content.aCloserLook.projects.length) % content.aCloserLook.projects.length);
+  };
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch((err) => {
+        console.log("Video autoplay blocked or failed:", err);
+      });
+    }
+  }, []);
 
   // Form state
   const [formName, setFormName] = useState('');
@@ -303,7 +321,7 @@ export default function HarmonyPage() {
                 key={link.id}
                 href={`#${link.id}`}
                 id={`nav-link-${link.id}`}
-                className={`text-xs uppercase tracking-widest font-medium transition-all duration-300 relative py-1 after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:transition-all after:duration-300 hover:after:w-full ${
+                className={`text-[16px] uppercase tracking-widest font-medium transition-all duration-300 relative py-1 after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:transition-all after:duration-300 hover:after:w-full ${
                   scrolled 
                     ? 'text-[#1C1C1A]/80 hover:text-[#1C1C1A] after:bg-[#1C1C1A]' 
                     : 'text-white/80 hover:text-white after:bg-white'
@@ -319,11 +337,12 @@ export default function HarmonyPage() {
             <a 
               href="#contact"
               id="header-cta"
-              className={`hidden md:inline-flex items-center justify-center text-[10px] font-bold uppercase tracking-widest border transition-all duration-300 px-6 py-2.5 rounded-none ${
+              className={`hidden md:inline-flex items-center justify-center text-[16px] font-bold uppercase tracking-widest border transition-all duration-300 px-6 py-2.5 rounded-none ${
                 scrolled 
                   ? 'border-[#927A50] text-[#927A50] hover:bg-[#927A50] hover:text-white' 
                   : 'border-white/50 text-white hover:bg-white hover:text-[#1C1C1A]'
               }`}
+              style={{ width: '160.1771px' }}
             >
               {content.nav.cta}
             </a>
@@ -401,22 +420,16 @@ export default function HarmonyPage() {
       >
         <div className="absolute inset-0 z-0 opacity-80 select-none pointer-events-none overflow-hidden">
           <video
+            ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
+            preload="auto"
             poster="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80"
             className="w-full h-full object-cover scale-105"
           >
             <source src="https://staging.harmonyhomes.com/wp-content/uploads/2026/08/hero-video.mp4" type="video/mp4" />
-            <Image 
-              src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80" 
-              alt="Harmony Luxury Modern Residence"
-              fill
-              priority
-              className="object-cover scale-105 animate-subtle-zoom"
-              referrerPolicy="no-referrer"
-            />
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/35 to-black/80" />
         </div>
@@ -434,8 +447,7 @@ export default function HarmonyPage() {
             </span>
             <h1 
               id="hero-title"
-              className="text-4xl sm:text-6xl lg:text-[107px] font-extralight tracking-tight leading-tight lg:leading-[88px] mb-6 text-white"
-              style={{ fontFamily: "Fraunces, serif" }}
+              className="text-4xl sm:text-6xl lg:text-[107px] font-bold tracking-tight leading-tight lg:leading-[88px] mb-6 text-white"
             >
               {content.hero.title}
             </h1>
@@ -474,14 +486,14 @@ export default function HarmonyPage() {
           <div className="max-w-3xl flex flex-col items-center justify-center text-center">
             <span 
               id="experience-eyebrow"
-              className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3"
+              className="text-[16px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3"
             >
               {content.experience.label}
             </span>
             <h2 
               id="experience-title"
-              className="font-serif text-[41px] font-light text-[#1C1C1A] mb-8"
-              style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}
+              className="font-serif text-[41px] font-bold text-[#1C1C1A] mb-8"
+              style={{ fontSize: "41px" }}
             >
               {content.experience.title}
             </h2>
@@ -510,65 +522,78 @@ export default function HarmonyPage() {
         id="featured-developments"
         className="py-24 md:py-32 bg-white border-b border-[#1C1C1A]/5"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="mb-16">
-            <span className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
-              DEVELOPMENTS
-            </span>
-            <h2 className="font-serif text-[41px] font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
-              Featured Projects & Developments
-            </h2>
-          </div>
+        <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 text-center">
+          <span className="text-[16px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
+            DEVELOPMENTS
+          </span>
+          <h2 className="font-serif text-[41px] font-bold text-[#1C1C1A]" style={{ fontSize: "41px" }}>
+            Featured Projects & Developments
+          </h2>
+        </div>
 
-          <div className="space-y-24">
-            {content.featuredDevelopments.map((item) => (
-              <div 
-                key={item.id}
-                id={`dev-item-${item.id}`}
-                className="grid grid-cols-1 lg:grid-cols-12 bg-[#F9F9F7] border border-[#1C1C1A]/5 overflow-hidden group min-h-[450px] lg:min-h-[550px] shadow-sm hover:shadow-md transition-all duration-300"
-              >
-                <div className="lg:col-span-7 relative w-full min-h-[320px] lg:min-h-full overflow-hidden bg-gray-100">
-                  <Image 
-                    src={item.image} 
-                    alt={item.title}
-                    fill
-                    unoptimized
-                    className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute top-6 left-6 z-10">
-                    <span className="bg-[#1C1C1A] text-white text-[10px] tracking-[0.2em] font-bold uppercase py-1.5 px-4 shadow-sm">
-                      {item.status}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 flex flex-col justify-center items-start p-8 md:p-14 lg:p-16">
-                  <span className="text-[10px] tracking-[0.25em] text-[#927A50] uppercase font-bold block mb-3">
+        <div className="space-y-32">
+          {content.featuredDevelopments.map((item) => (
+            <div 
+              key={item.id}
+              id={`dev-item-${item.id}`}
+              className="w-full flex flex-col items-center group"
+            >
+              <div className="w-full relative h-[450px] md:h-[650px] overflow-hidden bg-gray-100">
+                <Image 
+                  src={item.image} 
+                  alt={item.title}
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute top-6 left-6 z-10">
+                  <span className="bg-[#1C1C1A] text-white text-[10px] tracking-[0.2em] font-bold uppercase py-1.5 px-4 shadow-sm">
                     {item.status}
                   </span>
-                  <h3 
-                    className="font-serif text-3xl md:text-4xl font-light text-[#1C1C1A] mb-5 leading-tight"
-                    style={{ fontFamily: "Fraunces, serif" }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p className="font-sans text-base md:text-lg text-[#1C1C1A]/70 leading-relaxed font-light mb-8">
-                    {item.description}
-                  </p>
-                  <a 
-                    href={item.url || "#contact"}
-                    target={item.url?.startsWith("http") ? "_blank" : undefined}
-                    rel={item.url?.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-2 border border-[#927A50] text-[#927A50] hover:bg-[#927A50] hover:text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 cursor-pointer shadow-sm"
-                  >
-                    <span>{item.button}</span>
-                    <ArrowRight size={14} />
-                  </a>
                 </div>
               </div>
-            ))}
-          </div>
+
+              <div className="max-w-4xl mx-auto px-6 pt-12 text-center flex flex-col items-center">
+                <span className="text-[16px] tracking-[0.25em] text-[#927A50] uppercase font-normal block mb-4">
+                  {item.status}
+                </span>
+                <h3 
+                  className="font-serif text-3xl md:text-5xl font-bold text-[#1C1C1A] mb-6 leading-tight"
+                >
+                  {item.title}
+                </h3>
+                <p className="font-sans text-base md:text-lg text-[#1C1C1A]/70 leading-relaxed font-light mb-8 max-w-2xl">
+                  {item.description}
+                </p>
+                <a 
+                  href={item.url || "#contact"}
+                  target={item.url?.startsWith("http") ? "_blank" : undefined}
+                  rel={item.url?.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="inline-flex items-center gap-2 border border-[#927A50] text-[#927A50] hover:bg-[#927A50] hover:text-white text-xs font-bold uppercase tracking-widest px-8 py-4 transition-all duration-300 cursor-pointer shadow-sm"
+                >
+                  <span>{item.button}</span>
+                  <ArrowRight size={14} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Video full width below developments */}
+        <div className="mt-24 md:mt-32 w-full relative h-[450px] md:h-[650px] overflow-hidden bg-black">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80"
+            className="w-full h-full object-cover"
+          >
+            <source src="https://staging.harmonyhomes.com/wp-content/uploads/2026/08/hero-video.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-black/20" />
         </div>
       </section>
 
@@ -579,11 +604,11 @@ export default function HarmonyPage() {
         className="py-24 md:py-32 bg-[#F9F9F7] border-b border-[#1C1C1A]/5"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="mb-16">
-            <span id="signature-label" className="text-[10px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
+          <div className="mb-16 text-center">
+            <span id="signature-label" className="text-[16px] tracking-[0.3em] font-semibold text-[#87735A] uppercase block mb-3">
               {content.signatureResidences.label}
             </span>
-            <h2 id="signature-title" className="font-serif text-[41px] font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
+            <h2 id="signature-title" className="font-serif text-[41px] font-bold text-[#1C1C1A]" style={{ fontSize: "41px" }}>
               {content.signatureResidences.title}
             </h2>
           </div>
@@ -612,10 +637,10 @@ export default function HarmonyPage() {
 
                 <div className="p-8 flex flex-col justify-between flex-grow">
                   <div>
-                    <span className="text-[10px] tracking-widest text-[#927A50] uppercase block mb-1">
+                    <span className="text-[16px] tracking-widest text-[#927A50] uppercase block mb-1">
                       {proj.location}
                     </span>
-                    <h3 className="font-serif text-xl font-light text-[#1C1C1A] mb-3" style={{ fontFamily: "Fraunces, serif" }}>
+                    <h3 className="font-serif text-xl font-bold text-[#1C1C1A] mb-3">
                       {proj.title}
                     </h3>
                     <p className="text-base text-[#1C1C1A]/70 leading-relaxed font-light mb-6">
@@ -624,10 +649,11 @@ export default function HarmonyPage() {
                   </div>
                   <a 
                     href="#contact" 
-                    className="text-xs font-bold uppercase tracking-widest text-[#927A50] hover:text-[#7D6740] inline-flex items-center gap-1 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-[#927A50] hover:bg-[#7D6740] text-white text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm hover:scale-[1.02] active:scale-95 cursor-pointer"
+                    style={{ width: '290.368px', height: '54.1979px' }}
                   >
                     <span>Inquire</span>
-                    <ArrowRight size={12} />
+                    <ArrowRight size={14} />
                   </a>
                 </div>
               </div>
@@ -637,46 +663,106 @@ export default function HarmonyPage() {
       </section>
 
 
-      {/* 6. Seção: A Closer Look */}
+      {/* 6. Seção: A Closer Look - Slide Carousel */}
       <section 
         id="a-closer-look"
         className="py-24 md:py-32 bg-white border-b border-[#1C1C1A]/5"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="mb-16">
-            <span id="closer-label" className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
-              {content.aCloserLook.label}
-            </span>
-            <h2 id="closer-title" className="font-serif text-[41px] font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
-              {content.aCloserLook.title}
-            </h2>
+          {/* Header with Title & Navigation Controls */}
+          <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <span id="closer-label" className="text-[16px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
+                {content.aCloserLook.label}
+              </span>
+              <h2 id="closer-title" className="font-serif text-[41px] font-bold text-[#1C1C1A]" style={{ fontSize: "41px" }}>
+                {content.aCloserLook.title}
+              </h2>
+            </div>
+
+            {/* Navigation Controls */}
+            <div className="flex items-center gap-6">
+              <span className="text-sm tracking-widest text-[#1C1C1A]/70 font-semibold uppercase">
+                0{closerSlideIndex + 1} <span className="text-[#927A50]">/</span> 0{content.aCloserLook.projects.length}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={prevCloserSlide}
+                  aria-label="Previous Slide"
+                  className="w-12 h-12 border border-[#1C1C1A]/20 hover:border-[#927A50] hover:bg-[#927A50] hover:text-white text-[#1C1C1A] flex items-center justify-center transition-all duration-300 active:scale-95 cursor-pointer shadow-sm"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  onClick={nextCloserSlide}
+                  aria-label="Next Slide"
+                  className="w-12 h-12 border border-[#1C1C1A]/20 hover:border-[#927A50] hover:bg-[#927A50] hover:text-white text-[#1C1C1A] flex items-center justify-center transition-all duration-300 active:scale-95 cursor-pointer shadow-sm"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {content.aCloserLook.projects.map((item, idx) => (
-              <div 
-                key={item.id}
-                id={`closer-item-${item.id}`}
-                onClick={() => setLightboxIndex(idx)}
-                className="relative aspect-[3/2] group cursor-pointer bg-gray-100 overflow-hidden border border-[#1C1C1A]/5 shadow-sm hover:shadow-md transition-all duration-300"
+          {/* Slider Content */}
+          <div className="relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={closerSlideIndex}
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -40 }}
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12"
               >
-                <Image 
-                  src={item.image} 
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-white">
-                  <span className="text-[10px] tracking-[0.25em] uppercase text-white/80 block mb-2">
-                    {item.category}
-                  </span>
-                  <h3 className="font-serif text-xl md:text-2xl font-light flex items-center justify-between" style={{ fontFamily: "Fraunces, serif" }}>
-                    {item.title}
-                    <Maximize2 size={18} className="text-white/85" />
-                  </h3>
-                </div>
-              </div>
+                {[
+                  content.aCloserLook.projects[closerSlideIndex],
+                  content.aCloserLook.projects[(closerSlideIndex + 1) % content.aCloserLook.projects.length]
+                ].map((item, localIdx) => {
+                  const actualIdx = (closerSlideIndex + localIdx) % content.aCloserLook.projects.length;
+                  return (
+                    <div 
+                      key={item.id}
+                      id={`closer-item-${item.id}`}
+                      onClick={() => setLightboxIndex(actualIdx)}
+                      className="relative aspect-[3/2] group cursor-pointer bg-gray-100 overflow-hidden border border-[#1C1C1A]/5 shadow-sm hover:shadow-md transition-all duration-300"
+                    >
+                      <Image 
+                        src={item.image} 
+                        alt={item.title}
+                        fill
+                        className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-white">
+                        <span className="text-[10px] tracking-[0.25em] uppercase text-white/80 block mb-2">
+                          {item.category}
+                        </span>
+                        <h3 className="font-serif text-xl md:text-2xl font-bold flex items-center justify-between">
+                          {item.title}
+                          <Maximize2 size={18} className="text-white/85" />
+                        </h3>
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Dot Indicators */}
+          <div className="mt-10 flex justify-center items-center gap-3">
+            {content.aCloserLook.projects.map((item, idx) => (
+              <button
+                key={item.id}
+                onClick={() => setCloserSlideIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-1.5 transition-all duration-300 cursor-pointer ${
+                  idx === closerSlideIndex 
+                    ? 'w-10 bg-[#927A50]' 
+                    : 'w-3 bg-[#1C1C1A]/20 hover:bg-[#1C1C1A]/40'
+                }`}
+              />
             ))}
           </div>
         </div>
@@ -686,8 +772,8 @@ export default function HarmonyPage() {
       {/* Careers Anchor Section */}
       <section id="careers" className="py-16 bg-[#F9F9F7] border-b border-[#1C1C1A]/5">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
-          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-2">CAREERS</span>
-          <h3 className="font-serif text-[41px] font-light text-[#1C1C1A] mb-4" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>Join the Harmony Homes Team</h3>
+          <span className="text-[16px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-2">CAREERS</span>
+          <h3 className="font-serif text-[41px] font-bold text-[#1C1C1A] mb-4" style={{ fontSize: "41px" }}>Join the Harmony Homes Team</h3>
           <p className="text-sm text-[#1C1C1A]/70 max-w-xl mx-auto font-light mb-6">
             We are always seeking exceptional architects, project leaders, and craft specialists dedicated to uncompromising luxury residential construction.
           </p>
@@ -704,10 +790,10 @@ export default function HarmonyPage() {
         className="py-24 bg-[#F2F1EC] border-b border-[#1C1C1A]/5 relative overflow-hidden"
       >
         <div className="max-w-4xl mx-auto px-6 md:px-12 text-center relative z-10">
-          <span className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
+          <span className="text-[16px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
             Client Reflections
           </span>
-          <h2 className="font-serif text-[41px] font-light text-[#1C1C1A] mb-12" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
+          <h2 className="font-serif text-[41px] font-bold text-[#1C1C1A] mb-12" style={{ fontSize: "41px" }}>
             The Harmony Reputation
           </h2>
 
@@ -723,7 +809,6 @@ export default function HarmonyPage() {
               >
                 <p 
                   className="font-serif text-lg md:text-2xl font-light text-[#1C1C1A]/80 italic leading-relaxed max-w-3xl mx-auto mb-8"
-                  style={{ fontFamily: "Fraunces, serif" }}
                 >
                   &ldquo;{testimonials[currentTestimonial].quote}&rdquo;
                 </p>
@@ -793,7 +878,7 @@ export default function HarmonyPage() {
           <div className="bg-white/[0.03] p-8 md:p-14 border border-white/10 mb-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-8">
-                <h2 id="footer-cta-title" className="font-serif text-[41px] font-light text-white mb-4" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
+                <h2 id="footer-cta-title" className="font-serif text-[41px] font-bold text-white mb-4" style={{ fontSize: "41px" }}>
                   {content.footer.cta.title}
                 </h2>
                 <p id="footer-cta-desc" className="font-sans text-sm md:text-base text-white font-light leading-relaxed">
@@ -823,7 +908,7 @@ export default function HarmonyPage() {
                 <span className="text-[10px] tracking-[0.3em] font-semibold text-[#927A50] uppercase block mb-3">
                   DIRECTORY
                 </span>
-                <h3 id="info-title" className="font-serif text-[41px] font-light text-white mb-6" style={{ fontFamily: "Fraunces, serif", fontSize: "41px" }}>
+                <h3 id="info-title" className="font-serif text-[41px] font-bold text-white mb-6" style={{ fontSize: "41px" }}>
                   {content.footer.contactInfo.title}
                 </h3>
               </div>
@@ -859,7 +944,7 @@ export default function HarmonyPage() {
 
             {/* Form */}
             <div className="lg:col-span-7 bg-white/[0.02] p-8 border border-white/5">
-              <h4 className="font-serif text-xl font-light text-white mb-6 pb-3 border-b border-white/10" style={{ fontFamily: "Fraunces, serif" }}>
+              <h4 className="font-serif text-xl font-light text-white mb-6 pb-3 border-b border-white/10">
                 Send a Message
               </h4>
 
@@ -868,7 +953,7 @@ export default function HarmonyPage() {
                   <div className="p-3 bg-[#927A50]/20 text-[#927A50] rounded-full">
                     <Check size={28} />
                   </div>
-                  <p className="font-serif text-xl font-light text-white" style={{ fontFamily: "Fraunces, serif" }}>Thank you for reaching out.</p>
+                  <p className="font-serif text-xl font-light text-white">Thank you for reaching out.</p>
                   <p className="text-xs text-white">We will respond to your inquiry shortly.</p>
                   <button 
                     onClick={() => setFormSuccess(false)}
@@ -999,7 +1084,7 @@ export default function HarmonyPage() {
               <span className="text-[10px] tracking-widest uppercase text-[#87735A] block mb-1">
                 {content.aCloserLook.projects[lightboxIndex].category}
               </span>
-              <h4 className="font-serif text-lg font-light" style={{ fontFamily: "Fraunces, serif" }}>
+              <h4 className="font-serif text-lg font-light">
                 {content.aCloserLook.projects[lightboxIndex].title}
               </h4>
             </div>
@@ -1024,7 +1109,7 @@ export default function HarmonyPage() {
                     <Crown size={18} />
                   </div>
                   <div>
-                    <h4 className="font-serif font-medium text-sm text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+                    <h4 className="font-serif font-medium text-sm text-[#1C1C1A]">
                       VIP Concierge
                     </h4>
                     <span className="text-[10px] text-[#87735A] tracking-wider uppercase font-medium">
@@ -1134,7 +1219,7 @@ export default function HarmonyPage() {
                     <Crown size={22} />
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+                    <h3 className="font-serif text-xl font-light text-[#1C1C1A]">
                       VIP Lounge Harmony Homes
                     </h3>
                     <p className="text-xs text-[#87735A]">
@@ -1159,7 +1244,7 @@ export default function HarmonyPage() {
                       <Lock size={28} />
                     </div>
 
-                    <h4 className="font-serif text-2xl font-light text-[#1C1C1A] mb-2" style={{ fontFamily: "Fraunces, serif" }}>
+                    <h4 className="font-serif text-2xl font-light text-[#1C1C1A] mb-2">
                       Restricted Access
                     </h4>
                     <p className="text-xs text-[#1C1C1A]/70 leading-relaxed mb-6 font-light">
@@ -1218,7 +1303,7 @@ export default function HarmonyPage() {
                       <div className="flex items-center gap-3">
                         <ShieldCheck size={28} className="text-[#C5A059]" />
                         <div>
-                          <h4 className="font-serif text-xl font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+                          <h4 className="font-serif text-xl font-light text-[#1C1C1A]">
                             VIP Portal Unlocked
                           </h4>
                           <p className="text-xs text-[#87735A]">
@@ -1251,7 +1336,7 @@ export default function HarmonyPage() {
                     <div>
                       <div className="flex items-center gap-2 mb-4">
                         <FileText size={18} className="text-[#C5A059]" />
-                        <h4 className="font-serif text-lg font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+                        <h4 className="font-serif text-lg font-light text-[#1C1C1A]">
                           Confidential Documents
                         </h4>
                       </div>
@@ -1285,7 +1370,7 @@ export default function HarmonyPage() {
                                 </span>
                                 <FileText size={14} className="text-[#87735A]" />
                               </div>
-                              <h5 className="font-serif text-sm font-medium text-[#1C1C1A] mb-1" style={{ fontFamily: "Fraunces, serif" }}>
+                              <h5 className="font-serif text-sm font-medium text-[#1C1C1A] mb-1">
                                 {doc.title}
                               </h5>
                               <p className="text-[11px] text-[#1C1C1A]/60 font-light mb-4">
@@ -1309,7 +1394,7 @@ export default function HarmonyPage() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
                           <Calendar size={18} className="text-[#C5A059]" />
-                          <h4 className="font-serif text-lg font-light text-[#1C1C1A]" style={{ fontFamily: "Fraunces, serif" }}>
+                          <h4 className="font-serif text-lg font-light text-[#1C1C1A]">
                             1-Click Direct Concierge Booking
                           </h4>
                         </div>
@@ -1331,7 +1416,7 @@ export default function HarmonyPage() {
                             <div className="p-3 bg-emerald-100 text-emerald-700 rounded-full mb-3">
                               <Check size={32} />
                             </div>
-                            <h5 className="font-serif text-xl font-light text-[#1C1C1A] mb-1" style={{ fontFamily: "Fraunces, serif" }}>
+                            <h5 className="font-serif text-xl font-light text-[#1C1C1A] mb-1">
                               Booking Confirmed!
                             </h5>
                             <p className="text-xs text-[#1C1C1A]/70 max-w-md mx-auto mb-4 font-light">

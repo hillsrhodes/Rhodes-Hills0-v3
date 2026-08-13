@@ -1,6 +1,13 @@
 import type {Metadata} from 'next';
-import { Fraunces, Inter, Playfair_Display } from 'next/font/google';
+import { Fraunces, Inter, Playfair_Display, Hanken_Grotesk } from 'next/font/google';
 import './globals.css'; // Global styles
+
+const hanken = Hanken_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-hanken',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700', '800'],
+});
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${fraunces.variable} ${playfair.variable} ${inter.variable} antialiased bg-[#F9F9F7] text-[#1C1C1A]`} suppressHydrationWarning>
+      <body className={`${hanken.variable} ${fraunces.variable} ${playfair.variable} ${inter.variable} antialiased bg-[#F9F9F7] text-[#1C1C1A]`} suppressHydrationWarning>
         {children}
       </body>
     </html>
